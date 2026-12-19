@@ -1,3 +1,6 @@
+<input [(ngModel)]="query" placeholder="Rechercher une tâche" />
+<p>Recherche : {{ query() }}</p>
+
 <p>{{ count() }} tâche(s)</p>
 <button (click)="addTask()">Ajouter une tâche</button>
 <button (click)="clear()">Vider la liste</button>

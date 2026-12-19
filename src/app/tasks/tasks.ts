@@ -1,11 +1,12 @@
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Task } from '../models/task.model';
 import { OverduePipe } from '../pipes/overdue-pipe';
 
 @Component({
   selector: 'app-tasks',
-  imports: [DatePipe, UpperCasePipe, OverduePipe],
+  imports: [DatePipe, UpperCasePipe, OverduePipe, FormsModule],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css',
 })
@@ -16,6 +17,7 @@ export class Tasks {
     { id: 3, title: 'Créer TaskFlow', completed: false, priority: 'low', dueDate: '2026-12-05' },
   ]);
   count = computed(() => this.tasks().length);
+  query = signal('');
 
   add(task: Task) {
     this.tasks.update(items => [...items, task]);

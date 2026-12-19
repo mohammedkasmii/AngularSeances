@@ -1,0 +1,13 @@
+<form>
+  <!-- nom : composant enfant avec model() -->
+  <app-nom-input [(nom)]="nom" />
+
+  <!-- email : signal avec [(ngModel)] -->
+  <label>
+    Email :
+    <input name="email" type="email" [(ngModel)]="email" />
+  </label>
+</form>
+
+<p>Nom : {{ nom() }}</p>
+<p>Email : {{ email() }}</p>
